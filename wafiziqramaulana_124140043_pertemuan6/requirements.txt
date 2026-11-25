@@ -1,0 +1,13 @@
+pyramid
+pyramid_tm
+pyramid_debugtoolbar
+waitress
+plaster_pastedeploy
+SQLAlchemy
+transaction
+zope.sqlalchemy
+alembic
+psycopg2-binary
+cookiecutter
+WebTest
+pytest

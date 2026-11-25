@@ -1,0 +1,89 @@
+### Untuk ekstensi "REST Client" di VS Code. Klik "Send Request" di atas tiap blok.
+@base = http://localhost:6543
+
+### ===================== MATAKULIAH =====================
+
+### 1. READ ALL
+GET {{base}}/api/matakuliah
+
+### 2. READ ONE
+GET {{base}}/api/matakuliah/1
+
+### 3. CREATE
+POST {{base}}/api/matakuliah
+Content-Type: application/json
+
+{
+  "kode_mk": "IF4999",
+  "nama_mk": "Kerja Praktik",
+  "sks": 2,
+  "semester": 6
+}
+
+### 4. VALIDASI -> 400 (field wajib tidak lengkap)
+POST {{base}}/api/matakuliah
+Content-Type: application/json
+
+{
+  "nama_mk": "Tanpa Kode",
+  "sks": 3,
+  "semester": 3
+}
+
+### 5. VALIDASI -> 400 (sks nol)
+POST {{base}}/api/matakuliah
+Content-Type: application/json
+
+{
+  "kode_mk": "IF0000",
+  "nama_mk": "SKS Nol",
+  "sks": 0,
+  "semester": 3
+}
+
+### 6. UPDATE
+PUT {{base}}/api/matakuliah/1
+Content-Type: application/json
+
+{
+  "nama_mk": "Pengembangan Aplikasi Web",
+  "sks": 4
+}
+
+### 7. DELETE (ganti angka 4 dengan id hasil CREATE)
+DELETE {{base}}/api/matakuliah/4
+
+### 8. NOT FOUND -> 404
+GET {{base}}/api/matakuliah/999
+
+### ===================== MAHASISWA =====================
+
+### READ ALL
+GET {{base}}/api/mahasiswa
+
+### CREATE
+POST {{base}}/api/mahasiswa
+Content-Type: application/json
+
+{
+  "nim": "67890",
+  "nama": "Ahmad Fadli",
+  "jurusan": "Teknik Elektro",
+  "tanggal_lahir": "2001-11-05",
+  "alamat": "Jl. Mawar No. 10, Surabaya"
+}
+
+### VALIDASI -> 400
+POST {{base}}/api/mahasiswa
+Content-Type: application/json
+
+{"nama": "Mahasiswa Tanpa NIM", "jurusan": "Informatika"}
+
+### UPDATE
+PUT {{base}}/api/mahasiswa/1
+Content-Type: application/json
+
+{"jurusan": "Informatika Medis", "alamat": "Jl. Dipati Ukur No. 88, Bandung"}
+
+### NOT FOUND -> 404
+GET {{base}}/api/mahasiswa/999
